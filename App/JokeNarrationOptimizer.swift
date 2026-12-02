@@ -26,6 +26,7 @@ final class JokeNarrationOptimizer {
   }
 
   func schedule(_ joke: Joke, in library: JokeLibrary) {
+    guard joke.knockKnock == nil else { return }
     if !automatic.contains(joke.id) {
       automatic.append(joke.id)
       UserDefaults.standard.set(automatic, forKey: Self.pendingKey)
@@ -41,7 +42,7 @@ final class JokeNarrationOptimizer {
       summary = "Optimization will start after the library recovery check."
       return
     }
-    bulk = library.jokes.filter { $0.narration == nil }.map(\.id)
+    bulk = library.jokes.filter { $0.narration == nil && $0.knockKnock == nil }.map(\.id)
     guard !bulk.isEmpty else {
       UserDefaults.standard.removeObject(forKey: Self.resumeKey)
       summary = "Your library is already optimized."
@@ -74,7 +75,7 @@ final class JokeNarrationOptimizer {
       let wasAutomatic = automatic.contains(id)
       let original = library.jokes.first { $0.id == id }
       let prepared: JokeNarration?
-      if let original, original.narration == nil {
+      if let original, original.narration == nil, original.knockKnock == nil {
         prepared = try? await JokeSpeech.prepare(original)
       } else {
         prepared = original?.narration

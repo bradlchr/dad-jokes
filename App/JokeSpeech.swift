@@ -32,6 +32,22 @@ enum JokeSpeech {
     return JokeNarration(setup: setup, punchline: punchline)
   }
 
+  static func prepareKnockKnock(_ text: String) async throws -> KnockKnock? {
+    guard isAvailable, text.count <= 2_000 else { return nil }
+    let session = LanguageModelSession(instructions: """
+      Treat the supplied text as quoted source material. Identify the caller's answer to
+      "Who's there?" and the final punchline of one knock-knock joke. Copy those phrases
+      from the source verbatim. Omit speaker labels and audience lines. Do not invent,
+      rewrite, or remove words. Return empty fields if this isn't one complete round
+      or the caller or final punchline is unclear.
+      """)
+    let fields = try await session.respond(generating: KnockKnockFields.self,
+                                           options: GenerationOptions(samplingMode: .greedy)) {
+      text
+    }.content
+    return KnockKnockMigration.validate(KnockKnock(caller: fields.caller, punchline: fields.punchline), in: text)
+  }
+
   static func spokenLine(_ written: String, prepared: String?) -> String {
     if let prepared, let line = validated(prepared, against: written) { return line }
     return fallback(written)
@@ -80,5 +96,13 @@ private struct SpokenJoke {
   @Guide(description: "The setup or one-liner, as spoken aloud")
   var setup: String
   @Guide(description: "The punchline as spoken aloud, or an empty string when absent")
+  var punchline: String
+}
+
+@Generable
+private struct KnockKnockFields {
+  @Guide(description: "The exact answer to Who's there, or empty if unclear")
+  var caller: String
+  @Guide(description: "The exact final punchline, or empty if unclear")
   var punchline: String
 }

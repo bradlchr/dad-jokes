@@ -34,7 +34,7 @@ struct JokeGallery: View {
           Text(jokes.count, format: .number)
             .font(.subheadline.monospacedDigit())
             .foregroundStyle(.secondary)
-            .accessibilityLabel(Text("\(jokes.count) jokes"))
+            .accessibilityLabel(jokes.count == 1 ? Text("1 joke") : Text("\(jokes.count) jokes"))
         }
         .frame(maxWidth: columns.headingWidth, alignment: .leading)
         if allowsReordering {

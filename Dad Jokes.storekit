@@ -1,0 +1,182 @@
+{
+  "identifier": "1F1AF1E7-D207-459D-A6DD-DAD002010000",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "61F544FF-FF47-5D82-95B6-EB32069AC600",
+      "localizations": [
+        {
+          "description": "Leave a small tip for Dad Jokes.",
+          "displayName": "Small Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.tip.small",
+      "referenceName": "Small Tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "24EADC0D-9932-588A-A5D3-1110DB81436C",
+      "localizations": [
+        {
+          "description": "Leave a medium tip for Dad Jokes.",
+          "displayName": "Medium Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.tip.medium",
+      "referenceName": "Medium Tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "0489F28F-A2E2-5F98-8593-3899A4A4A3EE",
+      "localizations": [
+        {
+          "description": "Leave a large tip for Dad Jokes.",
+          "displayName": "Large Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.tip.large",
+      "referenceName": "Large Tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "57E348AA-FE6F-52AC-AB71-0F78685CFD90",
+      "localizations": [
+        {
+          "description": "Unlock Owen on the comedy stage.",
+          "displayName": "Owen",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.performer.owen",
+      "referenceName": "Premium Dad: Owen",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "81238E33-9C21-544F-A315-B2E117E3DFCD",
+      "localizations": [
+        {
+          "description": "Unlock Samir on the comedy stage.",
+          "displayName": "Samir",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.performer.samir",
+      "referenceName": "Premium Dad: Samir",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "0FFCB520-6122-48B1-A85D-F91855EC6465",
+      "localizations": [
+        {
+          "description": "Unlock Gabriel on the comedy stage.",
+          "displayName": "Gabriel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.performer.gabriel",
+      "referenceName": "Premium Dad: Gabriel",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "49B7552B-B240-4774-B97D-7E74AAA286CA",
+      "localizations": [
+        {
+          "description": "Unlock Eli on the comedy stage.",
+          "displayName": "Eli",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.performer.eli",
+      "referenceName": "Premium Dad: Eli",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "BBA1151F-B6F6-5298-9EE9-AAFF83150BA4",
+      "localizations": [
+        {
+          "description": "Add 50 spooky jokes to your library.",
+          "displayName": "Halloween",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.pack.halloween",
+      "referenceName": "Joke Pack: Halloween",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6E96958D-A2CC-415B-9092-688247A0992D",
+      "localizations": [
+        {
+          "description": "Add 20 holiday jokes to your library.",
+          "displayName": "Holidays",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.pack.holidays",
+      "referenceName": "Joke Pack: Holidays",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "E4516A13-73DB-57B1-B8B1-58CCEA0FC8B9",
+      "localizations": [
+        {
+          "description": "Add 50 family-friendly jokes.",
+          "displayName": "Squeaky Clean",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.pack.squeakyclean",
+      "referenceName": "Joke Pack: Squeaky Clean",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "2F0AEE67-C340-54DF-97C0-BB89E97D53D6",
+      "localizations": [
+        {
+          "description": "Add 50 call-and-response jokes.",
+          "displayName": "Knock Knock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mimikmeapps.dadjokes.pack.knockknock",
+      "referenceName": "Joke Pack: Knock Knock",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storeKitErrors": [],
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

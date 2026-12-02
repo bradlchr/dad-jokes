@@ -2,15 +2,10 @@ import SwiftUI
 
 struct JokeShareOptions: View {
   var joke: Joke
+  @Environment(JokeSharing.self) private var sharing
 
   var body: some View {
-    ShareLink(item: joke.text) {
-      Label("Share as Text", systemImage: "text.quote")
-    }
-    ShareLink(item: SharedJokeFile(joke: joke),
-              subject: Text("A joke from Dad Jokes"),
-              preview: SharePreview("Dad Joke")) {
-      Label("Share .dadjoke File", systemImage: "doc")
-    }
+    Button("Share as Text", systemImage: "text.quote") { sharing.present(joke, asFile: false) }
+    Button("Share .dadjoke File", systemImage: "doc") { sharing.present(joke, asFile: true) }
   }
 }

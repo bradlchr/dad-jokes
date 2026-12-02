@@ -51,9 +51,14 @@
 			<string>com.mimikmeapps.dadjokes.joke</string>
 			<key>UTTypeDescription</key>
 			<string>Dad Joke</string>
+			<key>UTTypeIcons</key>
+			<dict>
+				<key>UTTypeIconText</key>
+				<string>JOKE</string>
+			</dict>
 			<key>UTTypeConformsTo</key>
 			<array>
-				<string>public.data</string>
+				<string>public.json</string>
 				<string>public.content</string>
 			</array>
 			<key>UTTypeTagSpecification</key>
@@ -62,6 +67,8 @@
 				<array>
 					<string>dadjoke</string>
 				</array>
+				<key>public.mime-type</key>
+				<string>application/vnd.mimikmeapps.dadjoke+json</string>
 			</dict>
 		</dict>
 	</array>

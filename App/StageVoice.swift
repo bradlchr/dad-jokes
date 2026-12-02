@@ -6,6 +6,7 @@ struct StageVoice {
   var systemVoice: AVSpeechSynthesisVoice?
   var languageTag: String
   var piper: PiperStageVoice?
+  var performer: StagePerformer?
 
   var canNarrate: Bool { piper != nil || systemVoice != nil }
 
@@ -16,6 +17,10 @@ struct StageVoice {
   var languageName: String {
     let code = Locale(identifier: languageTag).language.languageCode?.identifier ?? languageTag
     return Locale.current.localizedString(forLanguageCode: code) ?? code
+  }
+
+  static var audience: Self {
+    Self(systemVoice: AVSpeechSynthesisVoice(language: "en-US"), languageTag: "en-US", piper: .audience)
   }
 
   static func select(for joke: Joke, performer: StagePerformer) -> Self {
@@ -37,12 +42,13 @@ struct StageVoice {
         && !candidate.voiceTraits.contains(.isPersonalVoice)
     }
     guard let bestQuality = matching.map(\.quality.rawValue).max() else {
-      return Self(systemVoice: nil, languageTag: tag, piper: piper)
+      return Self(systemVoice: nil, languageTag: tag, piper: piper, performer: performer)
     }
     let best = matching.filter { $0.quality.rawValue == bestQuality }
     let regional = best.filter { $0.language.caseInsensitiveCompare(tag) == .orderedSame }
     let candidates = (regional.isEmpty ? best : regional).sorted { $0.identifier < $1.identifier }
-    return Self(systemVoice: candidates[performer.voiceIndex % candidates.count], languageTag: tag, piper: piper)
+    return Self(systemVoice: candidates[performer.voiceIndex % candidates.count], languageTag: tag,
+                piper: piper, performer: performer)
   }
 
   private static func languageCode(_ tag: String) -> String? {

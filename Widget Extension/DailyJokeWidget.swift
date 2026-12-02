@@ -72,7 +72,7 @@ private struct DailyJokeWidgetView: View {
         Label("Dad Jokes", systemImage: "mustache.fill")
           .font(.caption2.weight(.bold))
           .widgetAccentable()
-        Text(joke.setup).font(.caption).lineLimit(2)
+        Text(joke.displaySetup).font(.caption).lineLimit(2)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .containerBackground(for: .widget) { Color.clear }
@@ -91,7 +91,7 @@ private struct DailyJokeWidgetView: View {
             .accessibilityHidden(true)
         }
         Spacer(minLength: 3)
-        Text(joke.setup)
+        Text(joke.displaySetup)
           .font(.system(family == .systemSmall ? .body : .title3, design: .serif).weight(.bold))
           .lineLimit(4)
           .minimumScaleFactor(0.8)

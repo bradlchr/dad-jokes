@@ -1,0 +1,10 @@
+Kokoro-82M v1.0 by hexgrad, Apache License 2.0.
+https://huggingface.co/hexgrad/Kokoro-82M
+
+The optional LiteRT model is distributed by Google's LiteRT community.
+https://huggingface.co/litert-community/Kokoro-82M
+
+MediaPipe by Google and contributors, Apache License 2.0.
+https://github.com/google-ai-edge/mediapipe
+
+The Apache 2.0 license accompanies the app's Sherpa-ONNX notices.

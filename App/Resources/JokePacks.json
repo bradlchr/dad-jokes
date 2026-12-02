@@ -1,0 +1,1590 @@
+{
+  "halloween": [
+    {
+      "id": "pack-halloween-01",
+      "setup": "Why did the pumpkin bring a notebook to the patch?",
+      "punchline": "It wanted to keep a gourd record.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-02",
+      "setup": "What did the ghost say at the bakery?",
+      "punchline": "I’m here for the boo-berry muffins.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-03",
+      "setup": "Why did the skeleton sit out the dance?",
+      "punchline": "It had two left femurs.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-04",
+      "setup": "What do you call a vampire who fixes bicycles?",
+      "punchline": "Count Spoke-ula.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-05",
+      "setup": "Why did the witch label all her jars?",
+      "punchline": "Her spell-checker was broken.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-06",
+      "setup": "What’s a scarecrow’s favorite subject?",
+      "punchline": "Straw-nometry.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-07",
+      "setup": "Why did the mummy leave a voicemail?",
+      "punchline": "It was tied up at the moment.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-08",
+      "setup": "What did the bat bring to the sleepover?",
+      "punchline": "A pair of hang-around pajamas.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-09",
+      "setup": "Why did the jack-o’-lantern get the job?",
+      "punchline": "It lit up the interview.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-10",
+      "setup": "What do ghosts use to fix a hole in a sheet?",
+      "punchline": "A polter-stitch.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-11",
+      "setup": "Why did the werewolf start a calendar business?",
+      "punchline": "It knew the moon dates by heart.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-12",
+      "setup": "What did the pumpkin say when it won the pie contest?",
+      "punchline": "I’m filling pretty good.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-13",
+      "setup": "Why did the skeleton ask for a receipt?",
+      "punchline": "It wanted a paper trail down to the bone.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-14",
+      "setup": "What do you call a ghost with a good vocabulary?",
+      "punchline": "An eloquent appar-ition.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-15",
+      "setup": "Why did the witch ride her broom to the library?",
+      "punchline": "It was the quietest way to sweep in.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-16",
+      "setup": "What did the bat say to the chandelier?",
+      "punchline": "Mind if I hang with you?",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-17",
+      "setup": "Why did the scarecrow decline the haunted hayride?",
+      "punchline": "It preferred to stay in its field.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-18",
+      "setup": "How does a vampire organize its books?",
+      "punchline": "By bite size.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-19",
+      "setup": "Why was the haunted elevator so polite?",
+      "punchline": "It always lifted people’s spirits.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-20",
+      "setup": "What did the ghost order at the coffee shop?",
+      "punchline": "A vanilla cold boo.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-21",
+      "setup": "Why did the pumpkin stop playing checkers?",
+      "punchline": "It couldn’t stand being squashed.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-22",
+      "setup": "What did the skeleton name its dog?",
+      "punchline": "Fetch, because it already had the bones.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-23",
+      "setup": "Why did the mummy take up knitting?",
+      "punchline": "It wanted to branch out from wrapping.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-24",
+      "setup": "What’s a witch’s favorite office supply?",
+      "punchline": "A magic marker.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-25",
+      "setup": "Why didn’t the ghost bring a lunchbox?",
+      "punchline": "Everything went right through it.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-26",
+      "setup": "What costume did the computer wear?",
+      "punchline": "A scare-ware update.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-27",
+      "setup": "Why did the vampire bring a flashlight to the cellar?",
+      "punchline": "It wanted to shed some bite on the situation.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-28",
+      "setup": "Why was the scarecrow a great listener?",
+      "punchline": "It was all ears of corn.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-29",
+      "setup": "What does a pumpkin say when it bumps into another pumpkin?",
+      "punchline": "Pardon my rind.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-30",
+      "setup": "Why did the monsters invite the wind to their party?",
+      "punchline": "It knew how to make an entrance.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-31",
+      "setup": "Why did the ghost become a librarian?",
+      "punchline": "It had years of experience keeping quiet.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-32",
+      "setup": "What did the witch say about the loose broom bristle?",
+      "punchline": "We’ll sweep that under the rug.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-33",
+      "setup": "Why did the skeleton get a job at the bell tower?",
+      "punchline": "It already knew the ringing of the bones.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-34",
+      "setup": "What’s a bat’s favorite kind of compliment?",
+      "punchline": "You really turned things upside down.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-35",
+      "setup": "Why was the pumpkin late for the movie?",
+      "punchline": "It spent all afternoon getting carved up in traffic.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-36",
+      "setup": "What’s a ghost’s favorite part of a play?",
+      "punchline": "The spirit of the performance.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-37",
+      "setup": "Why did the vampire avoid the sunny picnic?",
+      "punchline": "It wasn’t much of a day-tripper.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-38",
+      "setup": "What did the mummy do with leftover bandages?",
+      "punchline": "Wrapped up its presents early.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-39",
+      "setup": "What does a witch use to keep time?",
+      "punchline": "An alarm hex.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-40",
+      "setup": "Why did the haunted house get new windows?",
+      "punchline": "It wanted to be more transparent.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-41",
+      "setup": "Why did the pumpkin join a band?",
+      "punchline": "It could play the squash cymbals.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-42",
+      "setup": "What did the skeleton put in its lunchbox?",
+      "punchline": "Spare ribs and a bone-us snack.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-43",
+      "setup": "Why was the ghost good at hide-and-seek?",
+      "punchline": "Everyone looked right through it.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-44",
+      "setup": "What does a witch call her unfinished broom?",
+      "punchline": "A work in sweep.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-45",
+      "setup": "Why did the bat become an architect?",
+      "punchline": "It could see every room from a different angle.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-46",
+      "setup": "What did the ghost say when its friend offered to carry its bags?",
+      "punchline": "How spirited of you!",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-47",
+      "setup": "Why did the jack-o’-lantern carry an umbrella?",
+      "punchline": "It didn’t want its lights rained out.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-48",
+      "setup": "What did the mummy say at the end of the movie shoot?",
+      "punchline": "That’s a wrap.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-49",
+      "setup": "Why did the vampire open a tailor shop?",
+      "punchline": "It had a soft spot for capes.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-halloween-50",
+      "setup": "Why did the pumpkin bring a flashlight to the corn maze?",
+      "punchline": "It didn’t want to gourd wandering in the dark.",
+      "categories": [
+        "Halloween"
+      ],
+      "isMature": false
+    }
+  ],
+  "squeakyClean": [
+    {
+      "id": "pack-squeakyClean-01",
+      "setup": "Why did the calendar stay home from the party?",
+      "punchline": "It was booked through December.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-02",
+      "setup": "What did the teapot say to the kettle?",
+      "punchline": "You really know how to whistle while you work.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-03",
+      "setup": "Why did the bicycle write a thank-you note?",
+      "punchline": "It was wheelie grateful.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-04",
+      "setup": "What did the pencil say to the eraser?",
+      "punchline": "Thanks for taking the edge off my mistakes.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-05",
+      "setup": "Why did the scarf get a promotion?",
+      "punchline": "It had a knack for tying up loose ends.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-06",
+      "setup": "What did the bread say after a great workout?",
+      "punchline": "I’m on a roll now.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-07",
+      "setup": "Why did the raincoat start a newsletter?",
+      "punchline": "It had the forecast covered.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-08",
+      "setup": "Why did the apple bring a ladder to the orchard?",
+      "punchline": "It wanted to take its pick.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-09",
+      "setup": "What did the ruler say to the mile marker?",
+      "punchline": "I look up to you quite a bit.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-10",
+      "setup": "Why did the watering can join a book club?",
+      "punchline": "It liked a story with room to grow.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-11",
+      "setup": "What did the snowflake say to the mitten?",
+      "punchline": "Thanks for catching me on the way down.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-12",
+      "setup": "Why did the compass get invited to every road trip?",
+      "punchline": "It always knew where the group was going.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-13",
+      "setup": "What do you call a notebook full of gardening plans?",
+      "punchline": "A plot outline.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-14",
+      "setup": "Why did the orange bring a sweater?",
+      "punchline": "There was a little zest in the air.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-15",
+      "setup": "Why did the laundry basket run for class president?",
+      "punchline": "It could handle all the dirty work.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-16",
+      "setup": "What did the blanket say to the pillow?",
+      "punchline": "I’ve got you covered.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-17",
+      "setup": "Why did the broom get a trophy?",
+      "punchline": "It swept the competition.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-18",
+      "setup": "Why did the clock bring a snack?",
+      "punchline": "It had a second to spare.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-19",
+      "setup": "How does an envelope greet a postcard?",
+      "punchline": "Long time no seal.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-20",
+      "setup": "Why did the picture frame quit its desk job?",
+      "punchline": "It needed a change of scenery.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-21",
+      "setup": "What did the cup say to the saucer?",
+      "punchline": "Thanks for having my back, or at least my bottom.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-22",
+      "setup": "Why did the librarian bring a ladder?",
+      "punchline": "The stories were getting higher.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-23",
+      "setup": "Why did the garden glove take two days off?",
+      "punchline": "It had been working hand over hand.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-24",
+      "setup": "What did the waffle say to the pancake?",
+      "punchline": "You’re flatteringly good company.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-25",
+      "setup": "Why didn’t the train get lost?",
+      "punchline": "It knew how to stay on track.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-26",
+      "setup": "Why did the paper airplane keep a journal?",
+      "punchline": "It wanted to log its flights.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-27",
+      "setup": "Why did the honeybee bring a ruler?",
+      "punchline": "To check whether the hive measured up.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-28",
+      "setup": "What did the pear say to the other pear?",
+      "punchline": "We make a good pair.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-29",
+      "setup": "Why did the magnet become a host?",
+      "punchline": "It knew how to draw a crowd.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-30",
+      "setup": "What’s a cucumber’s best subject?",
+      "punchline": "Cool-culus.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-31",
+      "setup": "Why did the backpack enjoy the first day of school?",
+      "punchline": "It finally got to get carried away.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-32",
+      "setup": "Why did the doormat call a meeting?",
+      "punchline": "Everyone kept stepping around the issue.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-33",
+      "setup": "What did the tulip say to the sunflower?",
+      "punchline": "I admire how you look on the bright side.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-34",
+      "setup": "Why did the baker fold the map into a square?",
+      "punchline": "It made easier pie charts.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-35",
+      "setup": "Why did the tree study its family history?",
+      "punchline": "It wanted to get to the root of things.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-36",
+      "setup": "What did the bar of soap say to its reflection?",
+      "punchline": "Looking sharp. Well, rounded at the corners.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-37",
+      "setup": "Why did the balloon take a deep breath?",
+      "punchline": "It wanted to give the speech its full air time.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-38",
+      "setup": "What did the paintbrush say to the blank wall?",
+      "punchline": "Let’s make a good first coat.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-39",
+      "setup": "Why did the cookie visit the library?",
+      "punchline": "It heard the place had a good collection of crumbs and mysteries.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-40",
+      "setup": "Why did the headphones set an alarm?",
+      "punchline": "They wanted to wake up in stereo.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-41",
+      "setup": "Why did the canoe cancel its streaming subscription?",
+      "punchline": "It already had a stream of its own.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-42",
+      "setup": "What do you call a fish who loves a neat desk?",
+      "punchline": "An orderly schoolmate.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-43",
+      "setup": "What did the stapler say after fixing the report?",
+      "punchline": "I know how to keep it together.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-44",
+      "setup": "Why did the lamppost volunteer to read bedtime stories?",
+      "punchline": "It could really light up a room.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-45",
+      "setup": "What did the shovel say after a morning in the garden?",
+      "punchline": "I dug every minute of it.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-46",
+      "setup": "Why did the frisbee take a spin class?",
+      "punchline": "It was flying through the other lessons.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-47",
+      "setup": "Why did the umbrella do well in school?",
+      "punchline": "It always had the material covered.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-48",
+      "setup": "What did the postage stamp say to the mailbox?",
+      "punchline": "Stick with me. We’re going places.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-49",
+      "setup": "Why did the paperclip keep a diary?",
+      "punchline": "It had a lot to hold onto.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-squeakyClean-50",
+      "setup": "Why did the mountain pack an extra lunch?",
+      "punchline": "It expected to peak around noon.",
+      "categories": [
+        "Squeaky Clean"
+      ],
+      "isMature": false
+    }
+  ],
+  "knockKnock": [
+    {
+      "id": "pack-knockKnock-01",
+      "setup": "Orange",
+      "punchline": "Orange you glad you answered?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-02",
+      "setup": "Lettuce",
+      "punchline": "Lettuce in so we can tell the next joke.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-03",
+      "setup": "Nobel",
+      "punchline": "Nobel, so I knocked.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-04",
+      "setup": "Cargo",
+      "punchline": "Car go beep when you block the driveway.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-05",
+      "setup": "Spell",
+      "punchline": "W-H-O. Did I pass?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-06",
+      "setup": "Tank",
+      "punchline": "You’re welcome!",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-07",
+      "setup": "Canoe",
+      "punchline": "Canoe make room for one more?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-08",
+      "setup": "Dishes",
+      "punchline": "Dishes the best welcome I’ve had all day.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-09",
+      "setup": "Needle",
+      "punchline": "Needle little help carrying these groceries.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-10",
+      "setup": "Boo",
+      "punchline": "No need to cry. It’s only me.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-11",
+      "setup": "Alpaca",
+      "punchline": "Alpaca lunch if you bring the map.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-12",
+      "setup": "Otto",
+      "punchline": "Otto open the door before the ice cream melts.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-13",
+      "setup": "Butter",
+      "punchline": "Butter answer quickly. I’ve got the toast.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-14",
+      "setup": "Ice cream",
+      "punchline": "Ice cream every time I stub my toe.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-15",
+      "setup": "Annie",
+      "punchline": "Annie body home? I brought cookies.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-16",
+      "setup": "Wanda",
+      "punchline": "Wanda hear the rest of the joke?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-17",
+      "setup": "Olive",
+      "punchline": "Olive the way you answer the door.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-18",
+      "setup": "Wooden shoe",
+      "punchline": "Wooden shoe like to hear another?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-19",
+      "setup": "Cereal",
+      "punchline": "Cereal-sly, I brought breakfast.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-20",
+      "setup": "Hatch",
+      "punchline": "Bless you!",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-21",
+      "setup": "Ada",
+      "punchline": "Ada peach today and saved you one.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-22",
+      "setup": "Harry",
+      "punchline": "Harry up. I’m standing in the rain.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-23",
+      "setup": "Dewey",
+      "punchline": "Dewey need an umbrella or is it just me?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-24",
+      "setup": "Bee",
+      "punchline": "Bee a dear and hand me that honey.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-25",
+      "setup": "Figs",
+      "punchline": "Figs the doorbell, would you?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-26",
+      "setup": "Justin",
+      "punchline": "Justin time for the punchline.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-27",
+      "setup": "Atch",
+      "punchline": "Gesundheit!",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-28",
+      "setup": "Ben",
+      "punchline": "Ben knocking for ages. How’ve you bean?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-29",
+      "setup": "Bison",
+      "punchline": "Bison, I’ll see you after school.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-30",
+      "setup": "Peas",
+      "punchline": "Peas let me in. I’m freezing.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-31",
+      "setup": "Yacht",
+      "punchline": "Yacht to know better than to leave your keys inside.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-32",
+      "setup": "Donut",
+      "punchline": "Donut worry. I brought enough for everyone.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-33",
+      "setup": "Chive",
+      "punchline": "Chive been waiting to show you my garden.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-34",
+      "setup": "Justin Case",
+      "punchline": "Justin Case you need a spare, I brought an umbrella.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-35",
+      "setup": "Iona",
+      "punchline": "Iona spare key. I just like knocking.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-36",
+      "setup": "Tuna",
+      "punchline": "Tuna piano, and then we can play a duet.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-37",
+      "setup": "Hugo",
+      "punchline": "Hugo first. I’ll hold the door for you.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-38",
+      "setup": "A little old lady",
+      "punchline": "I didn’t know you could yodel!",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-39",
+      "setup": "Omelet",
+      "punchline": "Omelet you decide what we’re having for breakfast.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-40",
+      "setup": "Water",
+      "punchline": "Water you doing out here in your slippers?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-41",
+      "setup": "Howie",
+      "punchline": "Howie supposed to finish the joke if you keep laughing?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-42",
+      "setup": "Muffin",
+      "punchline": "Muffin to worry about. I just dropped off the muffins.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-43",
+      "setup": "Coat",
+      "punchline": "Coat you lend me one? It’s cold out here.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-44",
+      "setup": "Snow",
+      "punchline": "Snow time like the present to open up.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-45",
+      "setup": "Berry",
+      "punchline": "Berry nice of you to let me in.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-46",
+      "setup": "Figaro",
+      "punchline": "Figaro way to fix that doorbell, and I’ll stop knocking.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-47",
+      "setup": "Noodle",
+      "punchline": "Noodle over it, but I think we should have pasta.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-48",
+      "setup": "Teddy",
+      "punchline": "Teddy up this hallway. We have company coming.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-49",
+      "setup": "Wool",
+      "punchline": "Wool you help me find my other mitten?",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    },
+    {
+      "id": "pack-knockKnock-50",
+      "setup": "Fenton",
+      "punchline": "Fenton this letter last week, but I forgot the stamp.",
+      "categories": [
+        "Knock Knock"
+      ],
+      "isMature": false,
+      "kind": "knockKnock"
+    }
+  ],
+  "holidays": [
+    {
+      "id": "pack-holidays-pick-a-side",
+      "setup": "I told Dad I’d bring a side to Thanksgiving.",
+      "punchline": "He said, ‘Pick a good one. Your aunt and uncle aren’t speaking.’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-christmas-17",
+      "setup": "Why was the advent calendar such a bad secret keeper?",
+      "punchline": "It opened up a little more every day.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-new-year-01",
+      "setup": "I asked my dad what his New Year’s resolution was.",
+      "punchline": "He said, ‘Four K. I’m finally upgrading the television.’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-gravy-from-scratch",
+      "setup": "Dad said he was making the Thanksgiving gravy from scratch.",
+      "punchline": "He scratched ‘make gravy’ off the list and opened a jar.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-thanksgiving-07",
+      "setup": "My dad said we should go around the table and name something we’re thankful for.",
+      "punchline": "I said, ‘How many laps before we can eat?’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-smaller-slices",
+      "setup": "My doctor said I should eat smaller portions at Thanksgiving.",
+      "punchline": "So I cut my pie into eight slices instead of six.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-thanksgiving-06",
+      "setup": "Why was the cranberry sauce late for Thanksgiving?",
+      "punchline": "It was stuck in a jam.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-wishbone",
+      "setup": "My dad takes the Thanksgiving wishbone very seriously.",
+      "punchline": "Last year he wished for seconds and pulled against a toddler.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-christmas-02",
+      "setup": "What do you call Santa when he stops moving?",
+      "punchline": "Santa Pause.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-patience",
+      "setup": "I got Dad a book about patience for Christmas.",
+      "punchline": "He flipped straight to the end to see if it worked.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-christmas-09",
+      "setup": "I told my dad the Christmas tree was leaning.",
+      "punchline": "He said it was just taking a bough.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-christmas-lights",
+      "setup": "I asked Dad if he was taking down the Christmas lights.",
+      "punchline": "He said, ‘Why? I just got a head start on next year.’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-gift-tape",
+      "setup": "We let Dad wrap the Christmas presents this year.",
+      "punchline": "Thanks to him, every gift under the tree is waterproof.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-stockings",
+      "setup": "Dad filled the Christmas stockings this year.",
+      "punchline": "Mine had a flashlight, spare batteries, and a note that said, ‘Put this back when you’re done.’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-new-year-17",
+      "setup": "I asked my dad if he could stay up until midnight.",
+      "punchline": "He said, ‘Sure. Which time zone?’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-procrastination",
+      "setup": "Dad’s New Year’s resolution was to stop putting things off.",
+      "punchline": "He’s starting next year.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-new-year-19",
+      "setup": "My dad said his New Year’s resolution was to read more.",
+      "punchline": "So he turned on subtitles.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-treadmill",
+      "setup": "For his New Year’s resolution, Dad bought a treadmill.",
+      "punchline": "A month later he asked if I needed a motorized coat rack.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-planner",
+      "setup": "Dad’s New Year’s resolution was to stop buying things he didn’t need.",
+      "punchline": "He wrote it in the brand-new planner he bought for making resolutions.",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    },
+    {
+      "id": "pack-holidays-spontaneous",
+      "setup": "I told Dad my New Year’s resolution was to be more spontaneous.",
+      "punchline": "He said, ‘Great. Let’s get that on the calendar.’",
+      "categories": [
+        "Holiday"
+      ],
+      "isMature": false
+    }
+  ]
+}

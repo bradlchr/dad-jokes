@@ -1,0 +1,9 @@
+{
+  "baseTerritory": "USA",
+  "manualPrices": [
+    {
+      "customerPrice": "2.99",
+      "territory": "USA"
+    }
+  ]
+}

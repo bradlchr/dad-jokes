@@ -97,6 +97,21 @@ public final class PiperEngine: @unchecked Sendable {
     }
   }
 
+  public func synthesizeAudience(_ text: String) -> [[Float]] {
+    let input = text.replacingOccurrences(of: "’", with: "'")
+    guard !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
+    let takes = lock.withLock {
+      PiperCrowd.voices.compactMap { voice -> (PiperCrowd.Voice, [Float])? in
+        guard !Task.isCancelled else { return nil }
+        var person = voice
+        person.offset = max(0, voice.offset + Int.random(in: -7...7))
+        return (person, generate(input, speaker: person.speaker, speed: person.pace))
+      }
+    }
+    guard !Task.isCancelled else { return [] }
+    return PiperCrowd.mix(takes, sampleRate: Self.sampleRate)
+  }
+
   private static func boundedSegments(_ line: String) -> [String] {
     let words = line.split(whereSeparator: \.isWhitespace)
     guard words.count > wordsPerSegment else { return [line] }
@@ -122,9 +137,13 @@ public final class PiperEngine: @unchecked Sendable {
   }
 
   private func generate(_ input: String, as voice: PiperStageVoice, speed: Float) -> [Float] {
+    generate(input, speaker: voice.speaker, speed: speed)
+  }
+
+  private func generate(_ input: String, speaker: Int32, speed: Float) -> [Float] {
     var config = SherpaOnnxGenerationConfig()
     config.speed = speed
-    config.sid = voice.speaker
+    config.sid = speaker
     config.silence_scale = 0.30
     guard let audio = SherpaOnnxOfflineTtsGenerateWithConfig(engine, input, &config, nil, nil) else { return [] }
     defer { SherpaOnnxDestroyOfflineTtsGeneratedAudio(audio) }

@@ -81,7 +81,7 @@ private enum Walkthrough: Int {
 
   var symbol: String {
     switch self {
-    case .library: "books.vertical.fill"
+    case .library: "book.closed"
     case .today: "sun.max.fill"
     case .stage: "theatermasks"
     }

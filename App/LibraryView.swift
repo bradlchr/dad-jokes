@@ -3,6 +3,7 @@ import SwiftUI
 struct LibraryFilter: Hashable {
   var category: String?
   var favoritesOnly = false
+  var sharedWithMeOnly = false
 
   static let all = Self()
   static let favorites = Self(favoritesOnly: true)
@@ -10,16 +11,21 @@ struct LibraryFilter: Hashable {
   static func category(_ name: String) -> Self { Self(category: name) }
 
   var title: String {
-    switch (category, favoritesOnly) {
+    let title: String = switch (category, favoritesOnly) {
     case (let name?, true): String(localized: "\(name) favorites")
     case (let name?, false): name
     case (nil, true): String(localized: "Favorites")
     case (nil, false): String(localized: "All jokes")
     }
+    guard sharedWithMeOnly else { return title }
+    return category == nil && !favoritesOnly
+      ? String(localized: "Shared with me")
+      : String(localized: "\(title) · Shared with me")
   }
 
   func includes(_ joke: Joke, isFavorite: Bool) -> Bool {
-    (!favoritesOnly || isFavorite) && (category.map { joke.categories.contains($0) } ?? true)
+    (!favoritesOnly || isFavorite) && (!sharedWithMeOnly || joke.source == .shared) &&
+      (category.map { joke.categories.contains($0) } ?? true)
   }
 }
 
@@ -33,6 +39,7 @@ struct LibraryView: View {
   @AppStorage("library-sort") private var sort: LibrarySort = .dateAdded
   @State private var randomOrder: [String] = []
   @State private var newJoke: Joke?
+  @State private var showsPacks = false
 
   private var filteredJokes: [Joke] {
     library.jokes.filter { joke in
@@ -52,7 +59,10 @@ struct LibraryView: View {
             .padding(.top, 14)
             .frame(maxWidth: .infinity)
           Group {
-            if filter.favoritesOnly {
+            if filter.sharedWithMeOnly {
+              ContentUnavailableView("No shared jokes here", systemImage: "tray",
+                                     description: Text("Save a shared joke or change your filters."))
+            } else if filter.favoritesOnly {
               ContentUnavailableView("No favorites here", systemImage: "heart",
                                      description: Text("Add a favorite or change your filters."))
             } else {
@@ -82,6 +92,7 @@ struct LibraryView: View {
           .pickerStyle(.inline)
           Divider()
           Button("Open Shared Joke…", systemImage: "folder", action: openFile)
+          Button("Joke Packs", systemImage: "books.vertical") { showsPacks = true }
         } label: {
           Label("Sort and library actions", systemImage: "arrow.up.arrow.down")
             .labelStyle(.iconOnly)
@@ -108,11 +119,15 @@ struct LibraryView: View {
     .sheet(item: $newJoke) { joke in
       JokeEditor(joke: joke, library: library, existing: false)
     }
+    .sheet(isPresented: $showsPacks) {
+      JokeShopView(destination: .jokePacks, library: library)
+    }
   }
 
   private var filterControl: some View {
     Menu {
       Toggle("Favorites Only", systemImage: "heart", isOn: $filter.favoritesOnly)
+      Toggle("Shared with me", systemImage: "tray", isOn: $filter.sharedWithMeOnly)
       Divider()
       Picker("Category", selection: $filter.category) {
         Label("All Categories", systemImage: "books.vertical.fill").tag(nil as String?)
@@ -131,7 +146,8 @@ struct LibraryView: View {
         if let category = filter.category {
           CategoryArtwork(name: category, size: 18)
         } else {
-          Image(systemName: filter.favoritesOnly ? "heart.fill" : "books.vertical.fill")
+          Image(systemName: filter.sharedWithMeOnly ? "tray.fill" :
+            filter.favoritesOnly ? "heart.fill" : "books.vertical.fill")
         }
         #if os(macOS)
         Text(filter.title)

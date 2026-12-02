@@ -24,10 +24,23 @@ struct JokeEditor: View {
     NavigationStack {
       Form {
         Section("The joke") {
-          TextField("Setup or one-liner", text: $joke.setup, axis: .vertical)
-            .lineLimit(2...8)
-          TextField("Punchline (optional)", text: $joke.punchline, axis: .vertical)
-            .lineLimit(1...6)
+          Picker("Joke Type", selection: Binding(
+            get: { joke.kind ?? .standard }, set: { joke.kind = $0 == .standard ? nil : $0 }
+          )) {
+            Text("Standard").tag(JokeKind.standard)
+            Text("Knock-Knock").tag(JokeKind.knockKnock)
+          }
+          if joke.kind == .knockKnock {
+            LabeledContent("Knock, knock!", value: "Who’s there?")
+            TextField("Who’s at the door?", text: $joke.setup)
+            TextField("Punchline", text: $joke.punchline, axis: .vertical)
+              .lineLimit(1...6)
+          } else {
+            TextField("Setup or one-liner", text: $joke.setup, axis: .vertical)
+              .lineLimit(2...8)
+            TextField("Punchline (optional)", text: $joke.punchline, axis: .vertical)
+              .lineLimit(1...6)
+          }
         }
         Section {
           if let image = JokeArtwork.image(from: joke.artwork) {
@@ -98,7 +111,8 @@ struct JokeEditor: View {
             library.save(joke, isFavorite: isFavorite, categoryDrafts: categoryDrafts)
             dismiss()
           }
-          .disabled(joke.setup.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+          .disabled(joke.setup.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                    (joke.kind == .knockKnock && joke.punchline.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
           .keyboardShortcut(.defaultAction)
         }
       }

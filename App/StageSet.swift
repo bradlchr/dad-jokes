@@ -2,8 +2,10 @@ import SwiftUI
 
 struct StageSet: View {
   var performer: StagePerformer
+  var pose: StagePose = .original
   var reaction: Int
   var speaking: Bool
+  var artBundle: Bundle = .main
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
@@ -13,7 +15,7 @@ struct StageSet: View {
       ZStack(alignment: .bottom) {
         StageBackdrop()
           .accessibilityHidden(true)
-        Image(performer.image)
+        Image(performer.image + pose.rawValue, bundle: artBundle)
           .resizable()
           .scaledToFit()
           .frame(width: width * 0.68, height: height * 0.94)

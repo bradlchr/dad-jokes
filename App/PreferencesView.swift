@@ -7,12 +7,18 @@ struct PreferencesView: View {
   @AppStorage(StagePerformer.preferenceKey) private var favoritePerformer = StagePerformer.randomPreference
   @AppStorage("reveal-punchlines") private var hidesPunchlines = true
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(JokeStore.self) private var store
 
   @State private var exporting = false
   @State private var importing = false
   @State private var alert: BackupMessage?
   @State private var requestedRecovery = false
   @State private var choosingDad = false
+  @State private var shopDestination: JokeShopDestination?
+
+  private var unlockedFavorite: StagePerformer? {
+    store.availablePerformers.first { $0.rawValue == favoritePerformer }
+  }
 
   var body: some View {
     DuoLayout { size in
@@ -39,6 +45,9 @@ struct PreferencesView: View {
     .navigationTitle("Settings")
     .sheet(isPresented: $choosingDad) {
       FavoriteDadView(preference: $favoritePerformer)
+    }
+    .sheet(item: $shopDestination) { destination in
+      JokeShopView(destination: destination, library: library)
     }
     .fileExporter(isPresented: $exporting, document: JokeArchiveDocument(archive: library.archive),
                   contentType: .json, defaultFilename: "Dad Jokes Library") {
@@ -78,6 +87,7 @@ struct PreferencesView: View {
       Section("Appearance") { themePicker }
       Section("Library") { manageCategories }
       Section("Library Backup") { backupControls }
+      Section("Enjoying Dad Jokes?") { supportControls }
       Section("About") { sourceLink }
     }
     .formStyle(.grouped)
@@ -92,7 +102,7 @@ struct PreferencesView: View {
           .accessibilityAddTraits(.isHeader)
           .padding(.top, 17)
           .padding(.bottom, 7)
-        StageSet(performer: StagePerformer(rawValue: favoritePerformer) ?? .martin,
+        StageSet(performer: unlockedFavorite ?? .martin,
                  reaction: 0, speaking: false)
           .frame(height: 226)
           .accessibilityHidden(true)
@@ -103,6 +113,7 @@ struct PreferencesView: View {
       .background(Color(red: 0.09, green: 0.04, blue: 0.15))
       .clipShape(.rect(cornerRadius: 20))
       preferenceCard("Appearance") { themePicker }
+      preferenceCard("Enjoying Dad Jokes?") { supportControls }
     }
     .frame(maxWidth: .infinity)
   }
@@ -142,7 +153,7 @@ struct PreferencesView: View {
       choosingDad = true
     } label: {
       LabeledContent {
-        Text(StagePerformer(rawValue: favoritePerformer)?.rawValue ?? String(localized: "Random"))
+        Text(unlockedFavorite?.rawValue ?? String(localized: "Random"))
           .foregroundStyle(.secondary)
       } label: {
         Label("Favorite Dad", systemImage: "theatermasks")
@@ -219,6 +230,15 @@ struct PreferencesView: View {
 
   private var sourceLink: some View {
     Link("Online jokes by icanhazdadjoke", destination: URL(string: "https://icanhazdadjoke.com")!)
+  }
+
+  @ViewBuilder
+  private var supportControls: some View {
+    Link(destination: JokeReview.writeReview) {
+      Label("Rate or Review on the App Store", systemImage: "star")
+    }
+    Button("Visit the Tip Jar", systemImage: "heart") { shopDestination = .tipJar }
+    Button("Browse Joke Packs", systemImage: "books.vertical") { shopDestination = .jokePacks }
   }
 }
 

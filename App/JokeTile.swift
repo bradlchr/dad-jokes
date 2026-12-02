@@ -26,7 +26,7 @@ struct JokeTile<Actions: View>: View {
         .buttonStyle(.plain)
         .accessibilityRepresentation {
           Button(action: flip) {
-            Text(revealed ? joke.punchline : joke.setup)
+            Text(revealed ? joke.punchline : joke.displaySetup)
           }
           .accessibilityValue(isFavorite ? String(localized: "Favorite") : "")
           .accessibilityHint(revealed ? "Flip to the setup" : "Flip to reveal the punchline")
@@ -34,7 +34,7 @@ struct JokeTile<Actions: View>: View {
       } else {
         faces(artwork: artwork)
           .accessibilityRepresentation {
-            Text(joke.setup)
+            Text(joke.displaySetup)
               .accessibilityValue(isFavorite ? String(localized: "Favorite") : "")
           }
       }
@@ -99,7 +99,7 @@ struct JokeTile<Actions: View>: View {
       .font(.caption.weight(.bold))
       .padding(.trailing, 28)
 
-      Text(back ? joke.punchline : joke.setup)
+      Text(back ? joke.punchline : joke.displaySetup)
         .font(.system(.body, design: .serif).weight(.bold))
         .fixedSize(horizontal: false, vertical: true)
       Spacer(minLength: 0)

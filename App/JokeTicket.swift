@@ -42,7 +42,7 @@ struct JokeTicket: View {
       }
       .padding(.bottom, 21)
 
-      Text(joke.setup)
+      Text(joke.displaySetup)
         .font(.system(size: headlineSize, weight: .bold, design: .serif))
         .accessibilityAddTraits(.isHeader)
         .fixedSize(horizontal: false, vertical: true)

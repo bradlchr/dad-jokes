@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import OSLog
 
 @Observable
 @MainActor
@@ -12,6 +13,11 @@ final class JokeLibrary {
   private var deck: [String] = []
   private var deckAllowsMature = false
   private var recoveredCount = JokeLibrary.loadSavedLibrary()?.recoveredCount
+  @ObservationIgnored private var knockKnockMigrationTask: Task<Void, Never>?
+  @ObservationIgnored private var checkedKnockKnockIDs =
+    Set(UserDefaults.standard.stringArray(forKey: knockKnockMigrationKey) ?? [])
+  private static let knockKnockMigrationKey = "knock-knock-migration-checked-ids"
+  private static let migrationLogger = Logger(subsystem: "com.mimikmeapps.dadjokes", category: "LibraryMigration")
 
   nonisolated static let storageKey = "joke-library-v1"
   private nonisolated static var libraryFile: URL {
@@ -134,8 +140,7 @@ final class JokeLibrary {
   @discardableResult
   func addIfNew(_ joke: Joke) -> Bool {
     guard !hasCopy(of: joke) else { return false }
-    save(joke)
-    return true
+    return save(joke)
   }
 
   func isFavorite(_ joke: Joke) -> Bool { archive.favorites.contains(joke.id) }
@@ -155,41 +160,52 @@ final class JokeLibrary {
     UserDefaults.standard.set(manualOrder, forKey: Self.manualOrderKey)
   }
 
-  func save(_ joke: Joke, isFavorite: Bool? = nil, categoryDrafts: [String: Data?] = [:]) {
+  @discardableResult
+  func save(_ joke: Joke, isFavorite: Bool? = nil, categoryDrafts: [String: Data?] = [:]) -> Bool {
+    var updatedArchive = archive
     let draftNames = Set(joke.categories).intersection(categoryDrafts.keys)
     let allowedDrafts = draftNames.subtracting(archive.renamedDefaultCategories?.keys.map { $0 } ?? [])
-    archive.removedCategories?.subtract(allowedDrafts)
-    var updated = Self.applyingCategoryChanges(to: joke, in: archive)
+    updatedArchive.removedCategories?.subtract(allowedDrafts)
+    var updated = Self.applyingCategoryChanges(to: joke, in: updatedArchive)
     let previous = jokes.first { $0.id == joke.id }
-    let textChanged = previous?.setup != joke.setup || previous?.punchline != joke.punchline
+    let textChanged = previous?.setup != joke.setup || previous?.punchline != joke.punchline || previous?.kind != joke.kind
     updated.dateAdded = previous == nil ? joke.dateAdded ?? .now : previous?.dateAdded
+    updated.source = previous?.source ?? joke.source
     updated.narration = textChanged ? nil : previous?.narration
-    if let index = archive.jokes.firstIndex(where: { $0.id == joke.id }) {
-      archive.jokes[index] = updated
+    if let index = updatedArchive.jokes.firstIndex(where: { $0.id == joke.id }) {
+      updatedArchive.jokes[index] = updated
     } else {
-      archive.jokes.insert(updated, at: 0)
+      updatedArchive.jokes.insert(updated, at: 0)
     }
     if let isFavorite {
       if isFavorite {
-        archive.favorites.insert(joke.id)
+        updatedArchive.favorites.insert(joke.id)
       } else {
-        archive.favorites.remove(joke.id)
+        updatedArchive.favorites.remove(joke.id)
       }
     }
     let names = Set(updated.categories)
     let newIcons = categoryDrafts.compactMapValues { $0 }.filter { names.contains($0.key) }
     if !newIcons.isEmpty {
-      archive.categoryIcons = (archive.categoryIcons ?? [:]).merging(newIcons) { existing, _ in existing }
+      updatedArchive.categoryIcons = (updatedArchive.categoryIcons ?? [:]).merging(newIcons) { existing, _ in existing }
     }
-    archive.categoryNames.formUnion(names)
-    saveArchive()
+    updatedArchive.categoryNames.formUnion(names)
+    do {
+      try Self.writeLibrary(SavedLibrary(archive: updatedArchive, recoveredCount: recoveredCount))
+    } catch {
+      return false
+    }
+    archive = updatedArchive
+    if previous == nil { JokeReview.shared.record(.added) }
     if textChanged { narrationOptimizer.schedule(updated, in: self) }
+    return true
   }
 
   func applyNarration(_ narration: JokeNarration, to original: Joke) {
     guard let index = archive.jokes.firstIndex(where: { $0.id == original.id }),
           archive.jokes[index].setup == original.setup,
           archive.jokes[index].punchline == original.punchline,
+          archive.jokes[index].knockKnock == nil,
           archive.jokes[index].narration != narration else { return }
     archive.jokes[index].narration = narration
     saveArchive()
@@ -245,11 +261,49 @@ final class JokeLibrary {
     let (merged, count) = Self.merging(incoming, into: archive)
     archive = merged
     saveArchive()
+    migrateKnockKnockJokes()
+    return count
+  }
+
+  func addPurchasedJokes(_ pack: JokePack, jokes: [Joke]) throws -> Int {
+    var current = archive
+    var incoming = jokes
+    var knockKnockCategory: String?
+    if pack == .knockKnock, !incoming.isEmpty {
+      let name = knockKnockDestination(in: &current)
+      knockKnockCategory = name
+      for index in incoming.indices { incoming[index].categories = [name] }
+    }
+    let existingIDs = Set(current.jokes.map(\.id))
+    let newJokes = incoming.filter { !existingIDs.contains($0.id) }
+    var (updated, count) = Self.merging(JokeArchive(jokes: newJokes), into: current)
+    if let knockKnockCategory {
+      let packIDs = Set(incoming.map(\.id))
+      let packText = Set(incoming.map(\.normalizedText))
+      for index in updated.jokes.indices
+      where packIDs.contains(updated.jokes[index].id) || packText.contains(updated.jokes[index].normalizedText) {
+        updated.jokes[index].categories.removeAll { $0 == KnockKnockMigration.formerPackCategory }
+        if !updated.jokes[index].categories.contains(knockKnockCategory) {
+          updated.jokes[index].categories.append(knockKnockCategory)
+        }
+      }
+    } else if count == 0 {
+      return 0
+    }
+    try Self.writeLibrary(SavedLibrary(archive: updated, recoveredCount: recoveredCount))
+    archive = updated
+    deck.removeAll()
     return count
   }
 
   func recoverOriginalLibrary() async {
     guard !isRecovering else { return }
+    defer {
+      #if os(iOS)
+      importJokesSavedInMessages()
+      #endif
+      migrateKnockKnockJokes()
+    }
     if let previous = recoveredCount {
       migration = .recovered(previous)
       return
@@ -291,6 +345,103 @@ final class JokeLibrary {
     }
   }
 
+  func migrateKnockKnockJokes() {
+    if case .checking = migration { return }
+    guard knockKnockMigrationTask == nil else { return }
+    let categoryAliases = Set(categories.map(\.name).filter(isKnockKnockCategory))
+    let packIDs = Set(JokePack.knockKnock.bundledJokes.map(\.id))
+    let needsPackRepair = archive.jokes.contains {
+      packIDs.contains($0.id) && $0.categories.contains(KnockKnockMigration.formerPackCategory)
+    }
+    let candidates = archive.jokes.filter { joke in
+      joke.knockKnock == nil && joke.categories.contains(where: categoryAliases.contains)
+    }
+    guard needsPackRepair || !candidates.isEmpty else { return }
+    knockKnockMigrationTask = Task(priority: .utility) { [weak self] in
+      guard let self else { return }
+      defer { knockKnockMigrationTask = nil }
+      if needsPackRepair { repairPurchasedKnockKnockCategories(packIDs: packIDs) }
+      var pending: [Joke] = []
+      var conversions: [(Joke, KnockKnock)] = []
+      for joke in candidates {
+        if let dialogue = KnockKnockMigration.parse(joke.text) {
+          conversions.append((joke, dialogue))
+        } else if !checkedKnockKnockIDs.contains(joke.id) {
+          pending.append(joke)
+        }
+      }
+      applyKnockKnockConversions(conversions)
+      for joke in pending where JokeSpeech.isAvailable {
+        do {
+          let dialogue = try await JokeSpeech.prepareKnockKnock(joke.text)
+          if let dialogue, !applyKnockKnockConversions([(joke, dialogue)]) { continue }
+          checkedKnockKnockIDs.insert(joke.id)
+          UserDefaults.standard.set(Array(checkedKnockKnockIDs), forKey: Self.knockKnockMigrationKey)
+        } catch {
+          Self.migrationLogger.debug("Apple Intelligence could not check a knock-knock joke: \(error.localizedDescription, privacy: .private)")
+        }
+      }
+    }
+  }
+
+  private func isKnockKnockCategory(_ name: String) -> Bool {
+    KnockKnockMigration.matchesCategory(name) ||
+      originalCategoryNames[name].map(KnockKnockMigration.matchesCategory) == true
+  }
+
+  @discardableResult
+  private func applyKnockKnockConversions(_ conversions: [(Joke, KnockKnock)]) -> Bool {
+    guard !conversions.isEmpty else { return false }
+    var updated = archive
+    for (original, dialogue) in conversions {
+      guard let index = updated.jokes.firstIndex(where: { $0.id == original.id }),
+            updated.jokes[index].kind == original.kind,
+            updated.jokes[index].setup == original.setup,
+            updated.jokes[index].punchline == original.punchline,
+            updated.jokes[index].categories.contains(where: isKnockKnockCategory) else { continue }
+      updated.jokes[index].kind = .knockKnock
+      updated.jokes[index].setup = dialogue.caller
+      updated.jokes[index].punchline = dialogue.punchline
+      updated.jokes[index].narration = nil
+    }
+    return saveMigratedArchive(updated)
+  }
+
+  private func repairPurchasedKnockKnockCategories(packIDs: Set<String>) {
+    var updated = archive
+    let name = knockKnockDestination(in: &updated)
+    let former = KnockKnockMigration.formerPackCategory
+    for index in updated.jokes.indices
+    where packIDs.contains(updated.jokes[index].id) && updated.jokes[index].categories.contains(former) {
+      updated.jokes[index].categories.removeAll { $0 == former }
+      if !updated.jokes[index].categories.contains(name) { updated.jokes[index].categories.append(name) }
+    }
+    saveMigratedArchive(updated)
+  }
+
+  private func knockKnockDestination(in archive: inout JokeArchive) -> String {
+    let name = KnockKnockMigration.categoryName
+    if let existing = categories.first(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame }) {
+      return existing.name
+    }
+    archive.categoryNames.insert(name)
+    archive.removedCategories?.remove(name)
+    return name
+  }
+
+  @discardableResult
+  private func saveMigratedArchive(_ updated: JokeArchive) -> Bool {
+    guard updated.jokes != archive.jokes else { return false }
+    do {
+      try Self.writeLibrary(SavedLibrary(archive: updated, recoveredCount: recoveredCount))
+      archive = updated
+      return true
+    } catch {
+      Self.migrationLogger.error("Could not save the knock-knock migration: \(error.localizedDescription, privacy: .private)")
+      return false
+    }
+  }
+
   private static func merging(_ incoming: JokeArchive, into current: JokeArchive,
                               preserveCategories: Bool = false) -> (JokeArchive, Int) {
     var result = current
@@ -306,6 +457,7 @@ final class JokeLibrary {
         let existingID: String
         if index < originalCount {
           existingID = result.jokes[index].id
+          result.jokes[index].source = result.jokes[index].source ?? joke.source
           if preserveCategories {
             let categories = result.jokes[index].categories
             result.jokes[index].categories = Array(Set(categories).union(joke.categories)).sorted()
@@ -314,7 +466,9 @@ final class JokeLibrary {
           // Keep distinct legacy entries with identical wording.
           if preserveCategories { existingByText.removeValue(forKey: joke.normalizedText) }
         } else {
-          existingID = inserted[index - originalCount].id
+          let insertedIndex = index - originalCount
+          existingID = inserted[insertedIndex].id
+          inserted[insertedIndex].source = inserted[insertedIndex].source ?? joke.source
         }
         if incoming.favorites.contains(oldID) { result.favorites.insert(existingID) }
         if incoming.groans.contains(oldID) { result.groans.insert(existingID) }
@@ -340,7 +494,10 @@ final class JokeLibrary {
     var updated = joke
     var seen: Set<String> = []
     updated.categories = joke.categories
-      .map { archive.renamedDefaultCategories?[$0] ?? $0 }
+      .map { name in
+        archive.categoryNames.contains(name) && archive.removedCategories?.contains(name) != true
+          ? name : archive.renamedDefaultCategories?[name] ?? name
+      }
       .filter { archive.removedCategories?.contains($0) != true && seen.insert($0).inserted }
     return updated
   }
@@ -354,8 +511,14 @@ final class JokeLibrary {
     return archive
   }
 
-  private func saveArchive() {
-    try? Self.writeLibrary(SavedLibrary(archive: archive, recoveredCount: recoveredCount))
+  @discardableResult
+  private func saveArchive() -> Bool {
+    do {
+      try Self.writeLibrary(SavedLibrary(archive: archive, recoveredCount: recoveredCount))
+      return true
+    } catch {
+      return false
+    }
   }
 
   private nonisolated static func loadSavedLibrary() -> SavedLibrary? {
@@ -368,7 +531,35 @@ final class JokeLibrary {
     try FileManager.default.createDirectory(at: libraryFile.deletingLastPathComponent(),
                                             withIntermediateDirectories: true)
     try data.write(to: libraryFile, options: .atomic)
+    #if os(iOS)
+    publishMessagesLibrary(library.archive)
+    #endif
   }
+
+  #if os(iOS)
+  func importJokesSavedInMessages() {
+    if case .checking = migration { return }
+    for entry in MessagesSavedJokes.pending() {
+      if hasCopy(of: entry.joke) || addIfNew(entry.joke) {
+        MessagesSavedJokes.acknowledge(entry)
+      }
+    }
+  }
+
+  func publishMessagesLibrary() {
+    Self.publishMessagesLibrary(archive)
+  }
+
+  private nonisolated static func publishMessagesLibrary(_ archive: JokeArchive) {
+    do {
+      try MessagesJokeLibrary.publish(jokes: archive.jokes, favorites: archive.favorites,
+                                     includeMature: UserDefaults.standard.bool(forKey: MessagesJokeLibrary.maturityPreference))
+    } catch {
+      Logger(subsystem: "com.mimikmeapps.dadjokes", category: "Messages")
+        .error("Could not publish the library for Messages: \(error.localizedDescription, privacy: .private)")
+    }
+  }
+  #endif
 
   enum Migration {
     case checking, recovered(Int), unavailable, failed

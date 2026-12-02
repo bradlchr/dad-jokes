@@ -22,7 +22,7 @@ final class StageSpeechAudioUnit: AVSpeechSynthesisProviderAudioUnit {
 
   override var speechVoices: [AVSpeechSynthesisProviderVoice] {
     get {
-      PiperStageVoice.allCases.map { voice in
+      PiperStageVoice.providerVoices.map { voice in
         AVSpeechSynthesisProviderVoice(name: "\(voice.rawValue) (Dad Jokes)", identifier: voice.identifier,
                                        primaryLanguages: ["en-US"], supportedLanguages: ["en-US"])
       }
@@ -50,7 +50,7 @@ final class StageSpeechAudioUnit: AVSpeechSynthesisProviderAudioUnit {
       return value.generation
     }
 
-    let voice = PiperStageVoice.allCases.first { $0.identifier == request.voice.identifier }
+    let voice = PiperStageVoice.providerVoices.first { $0.identifier == request.voice.identifier }
     let delivery = SpeechMarkup.parse(request.ssmlRepresentation)
     let samples: [Float]
     if let voice, !delivery.text.isEmpty {

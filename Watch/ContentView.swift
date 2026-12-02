@@ -22,7 +22,7 @@ struct ContentView: View {
                 systemImage: "mustache.fill")
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.tint)
-          Text(joke.setup)
+          Text(joke.displaySetup)
             .font(.system(.title3, design: .serif).weight(.bold))
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
